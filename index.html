@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دعوة ريان & وفاء</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Amiri", serif;
+      background: url('bg.png');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* حرير ناعم خفيف فقط فوق الخلفية */
+    .silk-soft {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(115deg, #ffffff40 0%, #ffe6f240 40%, #ffccd540 70%, #ffb3c640 100%);
+      background-size: 200% 200%;
+      animation: silkMove 12s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes silkMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* الزجاج فقط على الكتابة */
+    .title-box {
+      position: relative;
+      z-index: 3;
+      margin-top: 22vh;
+      text-align: center;
+      color: #7a0026;
+      padding: 25px 45px;
+      font-size: 2rem;
+      border-radius: 25px;
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* أحرف R + O */
+    .letters {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .letter {
+      position: absolute;
+      font-weight: bold;
+      font-family: "Amiri", serif;
+      animation: floatAnim linear infinite;
+    }
+
+    @keyframes floatAnim {
+      0% { transform: translateY(-120px) rotate(0deg); }
+      50% { transform: translateY(40vh) rotate(180deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="silk-soft"></div>
+
+  <div class="letters" id="lettersContainer"></div>
+
+  <div class="title-box">
+    نتشرف بدعوتكم جميعكم<br>
+    <span style="font-size: 2.4rem;">ريان & وفاء</span>
+  </div>
+
+  <script>
+    const letters = ["O", "R"];
+    const colors = ["#b3002d", "#ffffff", "#ff9ec9"]; // أحمر – أبيض – وردي
+    const container = document.getElementById('lettersContainer');
+
+    function spawnLetter() {
+      const el = document.createElement('div');
+      el.classList.add('letter');
+      el.textContent = letters[Math.floor(Math.random() * letters.length)];
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (40 + Math.random() * 50) + 'px';
+      el.style.animationDuration = (4 + Math.random() * 8) + 's';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 15000);
+    }
+
+    setInterval(spawnLetter, 300);
+  </script>
+
+</body>
+</html>
